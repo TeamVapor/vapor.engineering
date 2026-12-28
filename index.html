@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vapor Engineering</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="Vapor Engineering — an independent game studio. Two signals and counting.">
+<meta name="description" content="Vapor Engineering — an independent game studio. Three signals and counting.">
 <style>
   :root {
     --bg: #100e1a;
@@ -90,6 +90,7 @@
     white-space: nowrap;
   }
   .chip.pink { background: var(--pink); }
+  .chip.amber { background: var(--amber); }
   .signal p { color: var(--dim); line-height: 1.65; font-size: .98rem; }
   .signal p b { color: var(--ink); font-weight: 600; }
 
@@ -155,6 +156,11 @@
     background: linear-gradient(90deg, var(--pink), var(--cyan));
     box-shadow: 0 0 12px rgba(255, 90, 190, .4);
   }
+
+  /* signal 03: eight slices bake, one gets taken */
+  .pie { display: block; height: 96px; margin: 0 auto; overflow: visible; }
+  .pie path { fill: rgba(255, 193, 77, .55); }
+  .pie .take { fill: var(--pink); }
 
   /* demo embed */
   .demo-btn {
@@ -261,6 +267,21 @@
       32%, 70% { background: var(--green); box-shadow: 0 0 10px var(--green); }
       72%, 100% { background: rgba(141,134,168,.18); box-shadow: none; }
     }
+    /* one 6s bake: slices warm up in turn, then one slides out */
+    .pie path { animation: bake 6s infinite; animation-delay: calc(var(--n) * .3s); }
+    @keyframes bake {
+      0%, 4% { fill: rgba(141,134,168,.18); }
+      12%, 52% { fill: rgba(255,193,77,.75); }
+      60%, 100% { fill: rgba(141,134,168,.18); }
+    }
+    .pie .take { animation: take 6s infinite; }
+    @keyframes take {
+      0%, 4% { fill: rgba(141,134,168,.18); transform: none; }
+      12%, 44% { fill: var(--pink); transform: none; }
+      56% { fill: var(--pink); transform: translateX(16px); opacity: 1; }
+      68% { fill: var(--pink); transform: translateX(30px); opacity: 0; }
+      69%, 100% { fill: rgba(141,134,168,.18); transform: none; opacity: 0; }
+    }
     .car { animation: launch 6s cubic-bezier(.6, 0, .9, .4) infinite; }
     @keyframes launch {
       0%, 31% { left: -14%; }
@@ -283,7 +304,7 @@
         <animate attributeName="opacity" values="1;.5;1" dur="2.4s" repeatCount="indefinite"/>
       </circle>
     </svg>
-    <p class="tag">An independent game studio.<br><b>Two signals and counting.</b></p>
+    <p class="tag">An independent game studio.<br><b>Three signals and counting.</b></p>
   </section>
 
   <section class="signals">
@@ -316,6 +337,23 @@
       <div id="demo-slot" hidden>
         <button class="demo-btn" id="demo-btn" type="button">RUN THE DEMO &#9654;</button>
       </div>
+    </article>
+
+    <article class="signal">
+      <header>
+        <h2>SIGNAL 03 // <b>THE SLICE</b></h2>
+        <span class="chip amber">IN THE OVEN</span>
+      </header>
+      <svg class="pie" viewBox="-48 -48 96 96" aria-hidden="true">
+        <g transform="rotate(0)"><path class="take" style="--n:0" d="M3 0 L37.3 -14.3 A40 40 0 0 1 37.3 14.3 Z"/></g>
+        <g transform="rotate(45)"><path style="--n:1" d="M3 0 L37.3 -14.3 A40 40 0 0 1 37.3 14.3 Z"/></g>
+        <g transform="rotate(90)"><path style="--n:2" d="M3 0 L37.3 -14.3 A40 40 0 0 1 37.3 14.3 Z"/></g>
+        <g transform="rotate(135)"><path style="--n:3" d="M3 0 L37.3 -14.3 A40 40 0 0 1 37.3 14.3 Z"/></g>
+        <g transform="rotate(180)"><path style="--n:4" d="M3 0 L37.3 -14.3 A40 40 0 0 1 37.3 14.3 Z"/></g>
+        <g transform="rotate(225)"><path style="--n:5" d="M3 0 L37.3 -14.3 A40 40 0 0 1 37.3 14.3 Z"/></g>
+        <g transform="rotate(270)"><path style="--n:6" d="M3 0 L37.3 -14.3 A40 40 0 0 1 37.3 14.3 Z"/></g>
+        <g transform="rotate(315)"><path style="--n:7" d="M3 0 L37.3 -14.3 A40 40 0 0 1 37.3 14.3 Z"/></g>
+      </svg>
     </article>
 
   </section>
